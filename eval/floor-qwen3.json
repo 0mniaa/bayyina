@@ -1,0 +1,96 @@
+{
+  "embedder": "hf:Qwen/Qwen3-Embedding-0.6B",
+  "pooling": "last_token",
+  "dimension": 1024,
+  "current_floor": 0.45,
+  "rows": [
+    {
+      "id": "q1-licence",
+      "question": "Who must obtain a licence or permit from the Center in order to process personal data?",
+      "answerable": true,
+      "score": 0.63232756,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q2-fees",
+      "question": "What is the maximum licence fee, and the maximum fee for permits or accreditations?",
+      "answerable": true,
+      "score": 0.5770234,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q3-breach",
+      "question": "Within how many hours must a controller notify the Center of a data breach?",
+      "answerable": true,
+      "score": 0.72414964,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q4-licence-decision",
+      "question": "How long does the Center have to decide on a licence application, and what happens if it does not decide?",
+      "answerable": true,
+      "score": 0.4972145,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q5-national-security",
+      "question": "If a breach relates to national security, what must the controller do and what must the Center do?",
+      "answerable": true,
+      "score": 0.6732652,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q6-exclusions",
+      "question": "Which categories of personal data are excluded from the scope of this law?",
+      "answerable": true,
+      "score": 0.6207434,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q7-rights",
+      "question": "What rights does a data subject have over their personal data?",
+      "answerable": true,
+      "score": 0.62423724,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q8-fine",
+      "question": "What fine applies to a data holder, controller or processor who processes personal data without legal authorisation or consent?",
+      "answerable": true,
+      "score": 0.68516856,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q9-aggravated",
+      "question": "What is the penalty when the violation is committed for material gain or to expose the data subject to harm?",
+      "answerable": true,
+      "score": 0.6470455,
+      "bucket": "en->en (same language)"
+    },
+    {
+      "id": "q10-unanswerable",
+      "question": "What does this law require for encrypting personal data at rest?",
+      "answerable": false,
+      "score": 0.48964518,
+      "bucket": "en->en (same language)"
+    }
+  ],
+  "recommendations": {
+    "en->en (same language)": {
+      "floor": 0.4972145,
+      "errors": 0,
+      "false_refusals": 0,
+      "missed_refusals": 0,
+      "answerable": 9,
+      "unanswerable": 1
+    },
+    "overall": {
+      "floor": 0.4972145,
+      "errors": 0,
+      "false_refusals": 0,
+      "missed_refusals": 0,
+      "answerable": 9,
+      "unanswerable": 1
+    }
+  }
+}

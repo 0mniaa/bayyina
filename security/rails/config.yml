@@ -1,0 +1,11 @@
+# NeMo Guardrails configuration for Bayyina.
+#
+# No model is declared on purpose: the input rail below is a deterministic action, so it
+# runs without an LLM and without a key. Anything that needs the model (self-check rails,
+# dialog rails) is deliberately not enabled: an untested LLM rail is worse than none.
+colang_version: "1.0"
+models: []
+rails:
+  input:
+    flows:
+      - bayyina injection check

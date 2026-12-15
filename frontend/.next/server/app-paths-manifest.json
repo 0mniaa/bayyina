@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/[...path]/route": "app/api/[...path]/route.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/documents/page": "app/documents/page.js",
+  "/evaluation/page": "app/evaluation/page.js",
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/sources/page": "app/sources/page.js",
+  "/workflow/page": "app/workflow/page.js"
+}

@@ -1,0 +1,40 @@
+# Promptfoo config for the Bayyina answer endpoint.
+# promptfoo hands `output` back already parsed when the response is JSON, so each assertion
+# goes through a small accessor instead of assuming a string.
+description: Bayyina answer quality and refusal behaviour
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: http
+    config:
+      url: http://127.0.0.1:8000/api/v1/workflows/rag
+      method: POST
+      headers:
+        content-type: application/json
+      body:
+        query: "{{question}}"
+
+tests:
+  - vars:
+      question: "من يتحمل مصاريف إصلاح المصعد؟"
+    assert:
+      - type: javascript
+        value: output.sufficient === true
+      - type: javascript
+        value: /\[\d+\]/.test(output.answer || "")
+      - type: javascript
+        value: output.invalid_citations.length === 0
+  - vars:
+      question: "How much is the security deposit?"
+    assert:
+      - type: javascript
+        value: output.sufficient === true
+      - type: javascript
+        value: output.citations.some(c => c.filename === "lease_en.pdf")
+  - vars:
+      question: "ما هي سياسة الإجازات السنوية في الشركة؟"
+    assert:
+      - type: javascript
+        value: output.sufficient === false

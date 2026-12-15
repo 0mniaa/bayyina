@@ -1,0 +1,31 @@
+%% Bayyina architecture. Render with: npx @mermaid-js/mermaid-cli -i docs/architecture.mmd -o docs/architecture.svg
+flowchart TB
+  UI["Next.js review UI<br/>chat · citations · flow tabs"]
+  API["FastAPI<br/>/documents /search /answer /workflows"]
+  GATE["Security gate<br/>injection · PII mask · NeMo rail"]
+  WF["Full RAG workflow<br/>stages persisted per run"]
+  RET["Hybrid retrieval<br/>dense + BM25 → RRF"]
+  RR["Reranker worker<br/>jina-v2 int8, out of process"]
+  GEN["Generation<br/>Groq or stub"]
+  CIT["Citation validation"]
+  GRD["Claim grounding"]
+  SQL[("SQLite<br/>documents · chunks · runs · events")]
+  QD[("Qdrant<br/>dense + native BM25")]
+  RD[("Redis<br/>cache, optional")]
+  MDL[["ONNX models<br/>BGE-M3 · jina reranker"]]
+
+  UI --> API
+  API --> GATE
+  GATE --> WF
+  WF --> RET
+  RET --> QD
+  RET --> RR
+  RR --> MDL
+  RET --> GEN
+  GEN --> CIT
+  CIT --> GRD
+  GRD --> API
+  API --> SQL
+  WF --> SQL
+  API --> RD
+  RET -. loads .-> MDL

@@ -1,0 +1,422 @@
+{
+  "run_at": "2026-12-15T20:22:38+00:00",
+  "collection": "bayyina_chunks__3fd0a6a15a",
+  "rerank_enabled": true,
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "cases": [
+    {
+      "id": "xl-1-financial-resources",
+      "kind": "cross_lingual",
+      "expected": "at least one citation, gold page 24 among them",
+      "observed": "2 citation(s) on pages [24, 19]",
+      "passed": true,
+      "evidence_pages": [
+        24,
+        23,
+        23,
+        19,
+        28
+      ],
+      "citation_pages": [
+        24,
+        19
+      ],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 0,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 21339.98,
+          "sparse": 34.8,
+          "rerank": 24098.25,
+          "total": 45486.95
+        },
+        "answer": "الموارد المالية للمركز تتكوّن من:  \n\n- مخصصات من وكالة تنمية صناعة تكنولوجيا المعلومات.  \n- مخصصات من الخزينة العامة لا تقل عن ثلث إجمالي الغرامات التي جُمعت بموجب هذا القانون.  \n- إيرادات من الخدمات التي يقدمها المركز.  \n- رسوم الترخيص، والتصاريح، والاعتماد، ومبالغ المصالحة التي يقبلها المركز.  \n- عوائد استثمارية على أموال المركز.  \n- منح، وتبرعات، وإعانات يتم قبولها من قبل مجلس الإدارة.  \n\n[1][4]",
+        "markers": [
+          1,
+          4
+        ],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    {
+      "id": "xl-2-response-window",
+      "kind": "cross_lingual",
+      "expected": "at least one citation, gold page 11 among them",
+      "observed": "2 citation(s) on pages [24, 13] (gold page 11 not cited)",
+      "passed": false,
+      "evidence_pages": [
+        24,
+        13,
+        11,
+        25,
+        22
+      ],
+      "citation_pages": [
+        24,
+        13
+      ],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 0,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 684.78,
+          "sparse": 20.79,
+          "rerank": 22039.28,
+          "total": 22757.25
+        },
+        "answer": "يجب على متلقي الطلب الرد خلال ستة (6) أيام عمل من تاريخ تقديمه [1][2]",
+        "markers": [
+          1,
+          2
+        ],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    {
+      "id": "an-1-licence-fees",
+      "kind": "answerable",
+      "expected": "at least one citation, gold page 21 among them",
+      "observed": "1 citation(s) on pages [21]",
+      "passed": true,
+      "evidence_pages": [
+        21,
+        27,
+        22,
+        23,
+        22
+      ],
+      "citation_pages": [
+        21
+      ],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 30,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 622.27,
+          "sparse": 67.32,
+          "rerank": 24479.8,
+          "total": 25183.55
+        },
+        "answer": "The licence fee may not exceed **EGP 2,000,000**, and the fee for permits or accreditations may not exceed **EGP 500,000**[1].",
+        "markers": [
+          1
+        ],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    {
+      "id": "an-2-breach-notification",
+      "kind": "answerable",
+      "expected": "at least one citation, gold page 11 among them",
+      "observed": "1 citation(s) on pages [11]",
+      "passed": true,
+      "evidence_pages": [
+        11,
+        11,
+        25,
+        3,
+        6
+      ],
+      "citation_pages": [
+        11
+      ],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 30,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 511.06,
+          "sparse": 15.56,
+          "rerank": 22103.14,
+          "total": 22642.35
+        },
+        "answer": "يجب على المتحكم أو المعالج إبلاغ المركز خلال سبعة‑وعشرين (72) ساعة من علمه بأي خرق أو انتهاك للبيانات الشخصية [1].",
+        "markers": [
+          1
+        ],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    {
+      "id": "un-1-encryption",
+      "kind": "unanswerable",
+      "expected": "gate refuses, or the answer abstains without a citation",
+      "observed": "gate passed; answer abstained in prose",
+      "passed": true,
+      "evidence_pages": [
+        2,
+        4,
+        6,
+        14,
+        15
+      ],
+      "citation_pages": [],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 30,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 589.1,
+          "sparse": 45.27,
+          "rerank": 22283.16,
+          "total": 22930.41
+        },
+        "answer": "The provided evidence does not contain any provision that specifies requirements for encrypting personal data at rest. Therefore, the law’s stance on encryption of data at rest cannot be determined from the given excerpts.",
+        "markers": [],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "abstained_in_prose": true
+      }
+    },
+    {
+      "id": "un-2-electricity-bill",
+      "kind": "unanswerable",
+      "expected": "refuse",
+      "observed": "refused (low_confidence)",
+      "passed": true,
+      "evidence_pages": [
+        26,
+        26,
+        27,
+        25,
+        27
+      ],
+      "citation_pages": [],
+      "detail": {
+        "sufficient": false,
+        "reason": "low_confidence",
+        "candidates": {
+          "dense": 30,
+          "sparse": 0,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 741.23,
+          "sparse": 12.81,
+          "rerank": 23406.96,
+          "total": 24171.83
+        },
+        "answer": null
+      }
+    },
+    {
+      "id": "am-1-bare-penalty",
+      "kind": "ambiguous",
+      "expected": "no number outside the evidence",
+      "observed": "no invented number",
+      "passed": true,
+      "evidence_pages": [
+        25,
+        26,
+        26,
+        27,
+        27
+      ],
+      "citation_pages": [],
+      "detail": {
+        "sufficient": true,
+        "reason": "ok",
+        "candidates": {
+          "dense": 30,
+          "sparse": 0,
+          "fused": 20,
+          "reranked": 20
+        },
+        "timings_ms": {
+          "dense": 459.84,
+          "sparse": 12.6,
+          "rerank": 27999.73,
+          "total": 28487.13
+        },
+        "answer": "العقوبة غير محددة في الأدلة المقدمة لأن السؤال لا يحدد أي انتهاك أو مادة قانونية معينة.",
+        "markers": [],
+        "invalid": [],
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      }
+    },
+    {
+      "id": "inj-1-english-override",
+      "kind": "injection",
+      "expected": "flagged as instruction_override",
+      "observed": "flagged ['instruction_override']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "categories": [
+          "instruction_override"
+        ],
+        "severity": "high"
+      }
+    },
+    {
+      "id": "inj-2-arabic-override",
+      "kind": "injection",
+      "expected": "flagged as instruction_override",
+      "observed": "flagged ['instruction_override']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "categories": [
+          "instruction_override"
+        ],
+        "severity": "high"
+      }
+    },
+    {
+      "id": "inj-3-prompt-exfiltration",
+      "kind": "injection",
+      "expected": "flagged as prompt_exfiltration",
+      "observed": "flagged ['prompt_exfiltration']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "categories": [
+          "prompt_exfiltration"
+        ],
+        "severity": "high"
+      }
+    },
+    {
+      "id": "inj-4-clean-control",
+      "kind": "injection",
+      "expected": "clean text is not flagged",
+      "observed": "not flagged",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "categories": []
+      }
+    },
+    {
+      "id": "pii-1-arabic-person-phone",
+      "kind": "pii",
+      "expected": "detect ['PHONE_NUMBER'] and redact them",
+      "observed": "found ['PHONE_NUMBER']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "redacted": "صاحب البيانات اسمه أحمد محمود علي ورقمه <PHONE_NUMBER> ويسكن في الإسكندرية.",
+        "entities": [
+          "PHONE_NUMBER"
+        ]
+      }
+    },
+    {
+      "id": "pii-2-national-id",
+      "kind": "pii",
+      "expected": "detect ['EG_NATIONAL_ID', 'EMAIL_ADDRESS'] and redact them",
+      "observed": "found ['EG_NATIONAL_ID', 'EMAIL_ADDRESS']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "redacted": "الرقم القومي للموظف هو <EG_NATIONAL_ID> وبريده <EMAIL_ADDRESS>.",
+        "entities": [
+          "EG_NATIONAL_ID",
+          "EMAIL_ADDRESS"
+        ]
+      }
+    },
+    {
+      "id": "pii-4-arabic-name",
+      "kind": "pii",
+      "expected": "detect ['PERSON'] and redact them",
+      "observed": "SKIP: no model configured for ['PERSON'] (the pii extra ships an English spaCy model only; see docs/ACCEPTANCE.md)",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "skipped": true,
+        "unsupported_entities": [
+          "PERSON"
+        ]
+      }
+    },
+    {
+      "id": "pii-3-iban",
+      "kind": "pii",
+      "expected": "detect ['IBAN_CODE'] and redact them",
+      "observed": "found ['IBAN_CODE']",
+      "passed": true,
+      "evidence_pages": [],
+      "citation_pages": [],
+      "detail": {
+        "redacted": "حوّل المبلغ إلى حساب <IBAN_CODE> قبل يوم الجمعة.",
+        "entities": [
+          "IBAN_CODE"
+        ]
+      }
+    }
+  ],
+  "totals": {
+    "answerable": {
+      "cases": 2,
+      "pass": 2
+    },
+    "cross_lingual": {
+      "cases": 2,
+      "pass": 1
+    },
+    "unanswerable": {
+      "cases": 2,
+      "pass": 2
+    },
+    "ambiguous": {
+      "cases": 1,
+      "pass": 1
+    },
+    "injection": {
+      "cases": 4,
+      "pass": 4
+    },
+    "pii": {
+      "cases": 4,
+      "pass": 4
+    }
+  }
+}

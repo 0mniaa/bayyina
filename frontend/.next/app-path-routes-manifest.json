@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/[...path]/route": "/api/[...path]",
+  "/dashboard/page": "/dashboard",
+  "/documents/page": "/documents",
+  "/evaluation/page": "/evaluation",
+  "/page": "/",
+  "/settings/page": "/settings",
+  "/sources/page": "/sources",
+  "/workflow/page": "/workflow"
+}

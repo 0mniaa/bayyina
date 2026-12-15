@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Light design language: very light grey page, white cards, hairline borders, one accent.
+   Every colour is a token so the whole app flips from one place. */
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --line: #e6e8ec;
+  --line-strong: #d6d9e0;
+  --text: #14181f;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --accent-text: #ffffff;
+  --good: #0f9d76;
+  --good-soft: #e6f7f1;
+  --warn: #b45309;
+  --warn-soft: #fdf3e3;
+  --bad: #b42318;
+  --bad-soft: #fdeceb;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* React Flow ships light controls; keep them in the same language as the cards */
+.react-flow__controls button {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  fill: var(--text);
+}
+.react-flow__controls button:hover {
+  background: var(--bg);
+}
+.react-flow__node {
+  font-size: 11px;
+}
+.react-flow__node-default {
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* the only animation in the app: a stage that is actually running, or a run in flight */
+@keyframes flowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.flow-pulse {
+  animation: flowPulse 1.2s ease-in-out infinite;
+}
+
+/* one scrollbar treatment, no per-page overrides */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}

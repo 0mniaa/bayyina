@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/workflow/layout,_N_T_/workflow/page,_N_T_/workflow"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/workflow/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/eb63fa9fb8f59bfac22bd9b687a4b33e19da820c58b76f1c6b31f7596d1019f8/$/workflow",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/workflow/page"
+    },
+    "isFallback": false
+  }
+}

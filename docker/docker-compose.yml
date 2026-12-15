@@ -1,0 +1,35 @@
+# For running Bayyina on your own machine. The project was developed and verified on a
+# host without a container runtime, so this file is written but not exercised here.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    depends_on:
+      - qdrant
+    environment:
+      BAYYINA_ENVIRONMENT: development
+      BAYYINA_API__API_KEY: ${BAYYINA_API_KEY:-dev-key-change-me}
+      BAYYINA_VECTORSTORE__URL: http://qdrant:6333
+    ports:
+      - "8000:8000"
+    volumes:
+      - bayyina_data:/data
+      - ../models:/app/models:ro
+
+  # Redis joins in phase 8 (caching). The application must run without it.
+  # redis:
+  #   image: redis:7-alpine
+  #   ports: ["6379:6379"]
+
+volumes:
+  qdrant_data:
+  bayyina_data:

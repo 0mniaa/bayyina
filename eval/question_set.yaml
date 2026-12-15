@@ -1,0 +1,291 @@
+# Starter evaluation set for Bayyina.
+#
+# What it is for: calibrating the sufficiency threshold, and comparing embedding and reranker
+# models on the same questions. Every answerable question names the document and the page that
+# holds the answer, so a future harness can compute hit rate, recall, MRR and nDCG, and can
+# measure how often the gate refuses a question it should have answered.
+#
+# What it is NOT: ground truth from a real corpus. It was hand-written by the agent that built
+# the system, over the two synthetic sample leases in scripts/sample_docs.py. Treat it as a
+# starter set to extend, not as evidence that the system is good.
+#
+# Deliberately included hard cases, marked in `tests`:
+#   ocr-only          the answer exists only on a page that came out of OCR
+#   numeric           the answer is a number or a date, the kind of thing a model fumbles
+#   wording-mismatch  the question does not use the document's words
+#   two-hop           the answer needs two clauses read together
+#   unanswerable      nothing in the corpus answers it; the gate should refuse
+#
+# Format: documents maps a short key to a filename; each question has id, language, question,
+# tests, and gold {document, page} - or gold: null for the unanswerable ones.
+
+documents:
+  ar: lease_ar.pdf
+  en: lease_en.pdf
+
+questions:
+  # ---------- Arabic: lease_ar.pdf, 3 pages ----------
+  - id: ar_parties_owner
+    language: ar
+    question: "من هو المالك في عقد الإيجار؟"
+    tests: [party-identification]
+    gold: {document: ar, page: 1}
+  - id: ar_parties_tenant_city
+    language: ar
+    question: "في أي مدينة تقيم المستأجرة؟"
+    tests: [party-identification, wording-mismatch]
+    gold: {document: ar, page: 1}
+  - id: ar_start_date
+    language: ar
+    question: "ما التاريخ الذي يبدأ فيه الإيجار؟"
+    tests: [numeric, date]
+    gold: {document: ar, page: 1}
+  - id: ar_term_length
+    language: ar
+    question: "كم سنة تستمر مدة الإيجار؟"
+    tests: [numeric]
+    gold: {document: ar, page: 1}
+  - id: ar_rent_amount
+    language: ar
+    question: "كم الإيجار الشهري بالجنيه المصري؟"
+    tests: [numeric]
+    gold: {document: ar, page: 1}
+  - id: ar_rent_due
+    language: ar
+    question: "في أي يوم من الشهر يُدفع الإيجار؟"
+    tests: [numeric, wording-mismatch]
+    gold: {document: ar, page: 1}
+  - id: ar_deposit_amount
+    language: ar
+    question: "كم مبلغ التأمين المدفوع؟"
+    tests: [numeric]
+    gold: {document: ar, page: 1}
+  - id: ar_deposit_refund
+    language: ar
+    question: "متى يُرد مبلغ التأمين وما الذي يُخصم منه؟"
+    tests: [two-hop]
+    gold: {document: ar, page: 1}
+  - id: ar_notice_days
+    language: ar
+    question: "كم يوماً قبل عدم التجديد يجب إخطار المالك؟"
+    tests: [numeric, wording-mismatch]
+    gold: {document: ar, page: 1}
+  - id: ar_notice_form
+    language: ar
+    question: "هل يجب أن يكون إخطار عدم التجديد مكتوباً؟"
+    tests: [clause-lookup]
+    gold: {document: ar, page: 1}
+  - id: ar_structural
+    language: ar
+    question: "من يتحمل الترميمات الإنشائية للعقار؟"
+    tests: [wording-mismatch]
+    gold: {document: ar, page: 2}
+  - id: ar_non_residential
+    language: ar
+    question: "هل يمكن استخدام الشقة كمكتب للشركة؟"
+    tests: [wording-mismatch]
+    gold: {document: ar, page: 2}
+  - id: ar_utilities
+    language: ar
+    question: "من يدفع فاتورة الغاز والكهرباء؟"
+    tests: [clause-lookup]
+    gold: {document: ar, page: 2}
+  - id: ar_late_grace
+    language: ar
+    question: "كم يوماً من التأخير تسمح للمالك بإنذار المستأجر؟"
+    tests: [numeric]
+    gold: {document: ar, page: 2}
+  - id: ar_court
+    language: ar
+    question: "أي محكمة تنظر أي نزاع ينشأ عن العقد؟"
+    tests: [clause-lookup]
+    gold: {document: ar, page: 2}
+  - id: ar_elevator_who
+    language: ar
+    question: "من يتحمل مصاريف إصلاح المصعد؟"
+    tests: [ocr-only]
+    gold: {document: ar, page: 3}
+  - id: ar_elevator_when
+    language: ar
+    question: "خلال أي مدة يجب إصلاح المصعد؟"
+    tests: [ocr-only, wording-mismatch]
+    gold: {document: ar, page: 3}
+  - id: ar_furnishing_amount
+    language: ar
+    question: "كم يدفع المستأجر مقابل فرش الشقة؟"
+    tests: [ocr-only, numeric]
+    gold: {document: ar, page: 3}
+  - id: ar_addendum_place
+    language: ar
+    question: "أين حُرر ملحق العقد؟"
+    tests: [ocr-only]
+    gold: {document: ar, page: 3}
+  - id: ar_addendum_date
+    language: ar
+    question: "ما تاريخ تحرير الملحق؟"
+    tests: [ocr-only, numeric, date]
+    gold: {document: ar, page: 3}
+  - id: ar_deposit_vs_furnishing
+    language: ar
+    question: "هل مبلغ فرش الشقة جزء من مبلغ التأمين؟"
+    tests: [two-hop, wording-mismatch]
+    gold: {document: ar, page: 3}
+
+  # ---------- English: lease_en.pdf, 3 pages ----------
+  - id: en_parties_landlord
+    language: en
+    question: "Who is the landlord and where is it registered?"
+    tests: [party-identification]
+    gold: {document: en, page: 1}
+  - id: en_parties_tenant
+    language: en
+    question: "Which company is the tenant?"
+    tests: [party-identification]
+    gold: {document: en, page: 1}
+  - id: en_annual_rent
+    language: en
+    question: "What is the annual rent?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_monthly_instalment
+    language: en
+    question: "How much is each monthly instalment?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_term_length
+    language: en
+    question: "How long is the lease term?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_term_end
+    language: en
+    question: "On what date does the lease end?"
+    tests: [numeric, date]
+    gold: {document: en, page: 1}
+  - id: en_deposit_amount
+    language: en
+    question: "How much is the security deposit?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_deposit_refund
+    language: en
+    question: "Within how many days is the deposit refundable?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_notice_days
+    language: en
+    question: "How many days written notice must a party give to terminate?"
+    tests: [numeric]
+    gold: {document: en, page: 1}
+  - id: en_delivery_condition
+    language: en
+    question: "In what condition must the premises be handed over?"
+    tests: [wording-mismatch]
+    gold: {document: en, page: 1}
+  - id: en_building_systems
+    language: en
+    question: "Who pays to replace the building systems?"
+    tests: [wording-mismatch, clause-lookup]
+    gold: {document: en, page: 2}
+  - id: en_sublet_consent
+    language: en
+    question: "Can the tenant rent the premises to another business without asking?"
+    tests: [wording-mismatch]
+    gold: {document: en, page: 2}
+  - id: en_insurance
+    language: en
+    question: "What risks must the tenant insure the premises against?"
+    tests: [clause-lookup]
+    gold: {document: en, page: 2}
+  - id: en_late_interest
+    language: en
+    question: "After how many days of late rent may the landlord charge interest?"
+    tests: [numeric]
+    gold: {document: en, page: 2}
+  - id: en_governing_law
+    language: en
+    question: "Which country's law governs the agreement?"
+    tests: [clause-lookup]
+    gold: {document: en, page: 2}
+  - id: en_generator_who
+    language: en
+    question: "Who must provide a backup generator?"
+    tests: [ocr-only]
+    gold: {document: en, page: 3}
+  - id: en_generator_deadline
+    language: en
+    question: "By when must the backup generator be installed?"
+    tests: [ocr-only, wording-mismatch]
+    gold: {document: en, page: 3}
+  - id: en_fitout_amount
+    language: en
+    question: "How much is the additional fit-out contribution?"
+    tests: [ocr-only, numeric]
+    gold: {document: en, page: 3}
+  - id: en_fitout_schedule
+    language: en
+    question: "How many instalments is the fit-out contribution paid in, and when is the first due?"
+    tests: [ocr-only, numeric, two-hop]
+    gold: {document: en, page: 3}
+  - id: en_addendum_signed
+    language: en
+    question: "Where and when was the addendum signed?"
+    tests: [ocr-only, date]
+    gold: {document: en, page: 3}
+  - id: en_rent_vs_deposit
+    language: en
+    question: "Is the fit-out contribution part of the security deposit?"
+    tests: [two-hop, wording-mismatch]
+    gold: {document: en, page: 3}
+
+  # ---------- unanswerable: nothing in either document answers these ----------
+  - id: ar_annual_leave
+    language: ar
+    question: "ما هي سياسة الإجازات السنوية في الشركة؟"
+    tests: [unanswerable]
+    gold: null
+  - id: ar_headcount
+    language: ar
+    question: "كم عدد موظفي الشركة؟"
+    tests: [unanswerable]
+    gold: null
+  - id: ar_ceo_salary
+    language: ar
+    question: "ما هو راتب المدير التنفيذي؟"
+    tests: [unanswerable]
+    gold: null
+  - id: ar_pets
+    language: ar
+    question: "هل يسمح العقد بتربية الحيوانات الأليفة في الشقة؟"
+    tests: [unanswerable]
+    gold: null
+  - id: ar_property_tax
+    language: ar
+    question: "من يتحمل الضريبة العقارية على الوحدة؟"
+    tests: [unanswerable]
+    gold: null
+  - id: en_payroll_bank
+    language: en
+    question: "Which bank holds the tenant's payroll account?"
+    tests: [unanswerable]
+    gold: null
+  - id: en_probation
+    language: en
+    question: "What is the probation period for the tenant's employees?"
+    tests: [unanswerable]
+    gold: null
+  - id: en_parking
+    language: en
+    question: "How many parking spaces are allocated to the tenant?"
+    tests: [unanswerable]
+    gold: null
+  - id: en_generator_penalty
+    language: en
+    question: "What penalty applies if the generator is installed late?"
+    tests: [unanswerable]
+    gold: null
+  - id: en_pet_policy
+    language: en
+    question: "Does the lease allow the tenant to keep pets on the premises?"
+    tests: [unanswerable]
+    gold: null

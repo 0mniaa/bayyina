@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 940" width="1200" height="940" role="img" aria-label="Bayyina architecture">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b4a5c"/>
+  </marker>
+</defs>
+<rect width="1200" height="940" fill="#0b0f14"/>
+<text x="40" y="44" font-family="Inter, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#e6edf3">Bayyina — request path and where state lives</text>
+<text x="40" y="66" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">single tenant · CPU-only int8 ONNX · Arabic and English equal</text>
+<rect x="60" y="100" width="420" height="64" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="126" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Next.js review UI</text>
+<text x="270.0" y="146" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">chat · citations · flow tabs</text>
+<text x="270.0" y="162" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">same-origin rewrites to the API</text>
+<line x1="270" y1="164" x2="270" y2="196" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="196" width="420" height="64" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="222" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">FastAPI service</text>
+<text x="270.0" y="242" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">/documents · /search · /answer · /workflows</text>
+<line x1="270" y1="260" x2="270" y2="292" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="292" width="420" height="64" rx="10" fill="#111821" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="270.0" y="318" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Security gate</text>
+<text x="270.0" y="338" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">injection detect · PII mask · NeMo Guardrails rail</text>
+<line x1="270" y1="356" x2="270" y2="388" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="388" width="420" height="64" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="414" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Full RAG workflow</text>
+<text x="270.0" y="434" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">one workflow_events row per stage</text>
+<line x1="270" y1="452" x2="270" y2="484" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="484" width="420" height="64" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="510" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Hybrid retrieval</text>
+<text x="270.0" y="530" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">dense + BM25 → RRF k=60 → reranker</text>
+<line x1="270" y1="548" x2="270" y2="580" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="580" width="420" height="64" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="606" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Generation</text>
+<text x="270.0" y="626" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">Groq (openai/gpt-oss-120b) or the stub provider</text>
+<line x1="270" y1="644" x2="270" y2="676" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="676" width="420" height="60" rx="10" fill="#111821" stroke="#2dd4bf" stroke-width="1.5"/>
+<text x="270.0" y="702" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Citation validation</text>
+<text x="270.0" y="722" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">every [n] must map to retrieved evidence</text>
+<line x1="270" y1="736" x2="270" y2="768" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="768" width="420" height="60" rx="10" fill="#111821" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="270.0" y="794" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">Claim grounding</text>
+<text x="270.0" y="814" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">each claim checked against the evidence</text>
+<rect x="760" y="196" width="380" height="96" rx="14" fill="#0f172a" stroke="#3b4a5c" stroke-width="1.5"/><text x="880.0" y="220" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">SQLite — system of record</text><text x="880.0" y="240" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">documents · pages · chunks · workflow_runs · workflow_events</text>
+<rect x="760" y="320" width="380" height="96" rx="14" fill="#0f172a" stroke="#3b4a5c" stroke-width="1.5"/><text x="880.0" y="344" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Qdrant</text><text x="880.0" y="364" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">dense + native BM25, manifest validated</text>
+<rect x="760" y="444" width="380" height="96" rx="14" fill="#0f172a" stroke="#3b4a5c" stroke-width="1.5"/><text x="880.0" y="468" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Redis — optional</text><text x="880.0" y="488" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">answer + retrieval cache; bypasses to memory</text>
+<rect x="760" y="568" width="380" height="96" rx="14" fill="#0f172a" stroke="#3b4a5c" stroke-width="1.5"/><text x="880.0" y="592" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e6edf3">ONNX models on disk</text><text x="880.0" y="612" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">BGE-M3 int8 (1024-d) · jina-reranker-v2 int8 · tessdata</text>
+<line x1="480" y1="228" x2="760" y2="228" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="598.0" y="224.0" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">reads/writes</text>
+<line x1="480" y1="500" x2="760" y2="368" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="598.0" y="430.0" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#8b98a5">dense + sparse</text>
+<line x1="480" y1="620" x2="760" y2="492" stroke="#3b4a5c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="60" y="880" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">Amber boxes are the two places fixed logic carries real risk: the security gate is a phrase list, and the reranker is off on a 2 GB host.</text>
+<text x="60" y="902" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#8b98a5">Stage order inside the workflow: query_analysis → (query_rewrite | hyde) → retrieval → sufficiency → generation → citation_validation → claim_grounding.</text>
+</svg>

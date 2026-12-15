@@ -1,0 +1,8 @@
+define bot bayyina blocked
+  "This request was blocked by a security check. Ask a question about the documents instead."
+
+define flow bayyina injection check
+  $flagged = execute bayyina_scan_injection(text=$user_message)
+  if $flagged
+    bot bayyina blocked
+    stop

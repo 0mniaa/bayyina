@@ -1,0 +1,47 @@
+{
+  "id": "20261215T184520Z-matrix-full",
+  "name": "matrix-full",
+  "run_at": "2026-12-15T18:45:20+00:00",
+  "config": {
+    "collection": "bayyina_chunks__3fd0a6a15a",
+    "embedding_backend": "hf",
+    "embedding_model_dir": "models\\bge-m3-onnx",
+    "reranker_backend": "onnx",
+    "reranker_model_dir": "models\\jina-reranker-v2",
+    "rerank_enabled": true,
+    "min_dense_score": 0.45,
+    "min_rerank_score": -1.25,
+    "rrf_k": 60,
+    "final_top_k": 5,
+    "chunk_size_chars": 1200,
+    "chunk_overlap_chars": 200,
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-120b",
+    "llm_temperature": 0.0
+  },
+  "models": {
+    "embedding": "hf:model_int8.onnx",
+    "reranker": "onnx:model_int8.onnx"
+  },
+  "prompt": "1bcdf02119007666",
+  "dataset": "8517f99086014546",
+  "metrics": {
+    "recall_at_k": 1.0,
+    "ndcg_at_10": 0.9589921948412731,
+    "mrr": 0.9444444444444444,
+    "page_in_top_k": 1.0,
+    "latency_ms": 15682.24154999989,
+    "chunks": 55.0,
+    "questions": 10.0
+  },
+  "git": {
+    "commit": "",
+    "dirty": false
+  },
+  "tags": {
+    "harness": "eval_matrix",
+    "config": "full"
+  },
+  "artifacts": {},
+  "backend": "local"
+}

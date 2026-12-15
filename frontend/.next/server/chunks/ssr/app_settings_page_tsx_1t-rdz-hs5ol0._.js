@@ -1,0 +1,3 @@
+module.exports=[45343,a=>{"use strict";var b=a.i(87924),c=a.i(33217),d=a.i(53250),e=a.i(21708),f=a.i(20829);a.s(["default",0,function(){let{t:a}=(0,e.y)(),g=(0,c.f)({queryKey:["health"],queryFn:d.f.health});return g.isLoading?(0,b.jsx)(f.l,{lines:4}):g.isError?(0,b.jsx)(f.f,{message:g.error.message}):(0,b.jsx)("div",{className:"space-y-6",children:(0,b.jsxs)(f.N,{children:[(0,b.jsx)(f.L,{title:a.settings,description:a.settingsNote,breadcrumb:[a.app,a.settings]}),(0,b.jsx)(f.z,{label:"status",value:g.data?.status??"unknown"}),Object.entries(g.data?.checks??{}).map(([a,c])=>(0,b.jsx)(f.z,{label:a,value:c},a)),(0,b.jsx)(f.z,{label:"api base",value:"/api (proxied to the FastAPI process)"})]})})}])}];
+
+//# sourceMappingURL=app_settings_page_tsx_1t-rdz-hs5ol0._.js.map
